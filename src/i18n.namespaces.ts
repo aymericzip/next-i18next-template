@@ -1,7 +1,7 @@
 export const namespaces = [
-  "common",
-  "about",
-  "home",
+  'common',
+  'about',
+  'home',
   // add new namespaces here
 ] as const;
 

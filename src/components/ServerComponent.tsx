@@ -1,9 +1,9 @@
-import type { TFunction } from "i18next";
+import type { TFunction } from 'i18next';
 
 type ServerComponentProps = {
   // Translation function passed from parent server component
   // Server components can't use hooks, so translations come via props
-  t: TFunction<"about">;
+  t: TFunction<'about'>;
   locale: string;
   count: number;
 };
@@ -20,12 +20,14 @@ const ServerComponent = ({ t, locale, count }: ServerComponentProps) => {
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <p className="text-5xl font-bold text-white m-0">{formatted}</p>
+      <p className="m-0 text-5xl font-bold text-white">{formatted}</p>
       {/* Use translation function passed as prop */}
       <div className="flex flex-col items-center gap-2">
-        <span className="text-xl font-semibold text-white">{t("counter.label")}</span>
-        <span className="text-sm opacity-80 italic">
-         {t("counter.description")}
+        <span className="text-xl font-semibold text-white">
+          {t('counter.label')}
+        </span>
+        <span className="text-sm italic opacity-80">
+          {t('counter.description')}
         </span>
       </div>
     </div>

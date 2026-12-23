@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import type { ReactNode } from "react";
-import { initI18next } from "@/app/i18n/server";
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import type { ReactNode } from 'react';
+import { initI18next } from '@/app/i18n/server';
 import {
   absoluteUrl,
   defaultLocale,
@@ -9,17 +9,17 @@ import {
   type Locale,
   locales,
   localizedPath,
-} from "@/i18n.config";
-import "@/app/globals.css";
+} from '@/i18n.config';
+import '@/app/globals.css';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
 });
 
 export async function generateMetadata({
@@ -29,25 +29,25 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
-  const i18n = await initI18next(locale, ["common"] as const);
+  const i18n = await initI18next(locale);
   const resolvedLocale = i18n.language ?? defaultLocale;
-  const tCommon = i18n.getFixedT(resolvedLocale, "common");
+  const tCommon = i18n.getFixedT(resolvedLocale, 'common');
 
   const languages = Object.fromEntries(
-    locales.map((locale) => [locale, localizedPath(locale, "/")])
+    locales.map((locale) => [locale, localizedPath(locale, '/')])
   );
 
   return {
     title: {
-      default: tCommon("appTitle"),
-      template: `%s | ${tCommon("appTitle")}`,
+      default: tCommon('appTitle'),
+      template: `%s | ${tCommon('appTitle')}`,
     },
-    description: tCommon("appDescription"),
+    description: tCommon('appDescription'),
     alternates: {
-      canonical: absoluteUrl(locale, "/"),
+      canonical: absoluteUrl(locale, '/'),
       languages: {
         ...languages,
-        "x-default": absoluteUrl(defaultLocale, "/"),
+        'x-default': absoluteUrl(defaultLocale, '/'),
       },
     },
   };
@@ -66,12 +66,14 @@ export default async function LocaleLayout({
   children: ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-	const { locale } = await params;
-	const resolvedLocale = locale ?? defaultLocale;
-  
+  const { locale } = await params;
+  const resolvedLocale = locale ?? defaultLocale;
 
   return (
-    <html lang={resolvedLocale} dir={isRtl(resolvedLocale as Locale) ? "rtl" : "ltr"}>
+    <html
+      lang={resolvedLocale}
+      dir={isRtl(resolvedLocale as Locale) ? 'rtl' : 'ltr'}
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

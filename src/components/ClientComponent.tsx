@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Client component example using React hooks for translations
@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 const ClientComponent = () => {
   // useTranslation hook provides access to translation function and i18n instance
   // Specify namespace to only load translations for "about" namespace
-  const { t, i18n } = useTranslation("about");
+  const { t, i18n } = useTranslation('about');
   const [count, setCount] = useState(0);
 
   // Create locale-aware number formatter
@@ -21,18 +21,19 @@ const ClientComponent = () => {
   return (
     <div className="flex flex-col items-center gap-4">
       {/* Format number using locale-specific formatting */}
-      <p className="text-5xl font-bold text-white m-0">{numberFormat.format(count)}</p>
+      <p className="m-0 text-5xl font-bold text-white">
+        {numberFormat.format(count)}
+      </p>
       <button
         type="button"
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-        aria-label={t("counter.label")}
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] md:w-39.5 dark:hover:bg-[#ccc]"
+        aria-label={t('counter.label')}
         onClick={() => setCount((c) => c + 1)}
       >
-        {t("counter.increment")}
+        {t('counter.increment')}
       </button>
     </div>
   );
 };
 
 export default ClientComponent;
-

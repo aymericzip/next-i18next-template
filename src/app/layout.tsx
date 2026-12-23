@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import "@/app/globals.css";
+import type { ReactNode } from 'react';
+import '@/app/globals.css';
 
 /**
  * Root layout component that handles locale-specific HTML attributes

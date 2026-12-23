@@ -1,10 +1,10 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute } from 'next';
 import {
-	absoluteUrl,
-	defaultLocale,
-	locales,
-	localizedPath,
-} from "@/i18n.config";
+  absoluteUrl,
+  defaultLocale,
+  locales,
+  localizedPath,
+} from '@/i18n.config';
 
 /**
  * Helper function to expand a path to all locale versions
@@ -12,12 +12,12 @@ import {
  * This ensures robots.txt blocks all locale versions of protected routes
  */
 const expandAllLocales = (path: string) => [
-	// Include default locale path (no prefix)
-	localizedPath(defaultLocale, path),
-	// Include all other locale-prefixed paths
-	...locales
-		.filter((locale) => locale !== defaultLocale)
-		.map((locale) => localizedPath(locale, path)),
+  // Include default locale path (no prefix)
+  localizedPath(defaultLocale, path),
+  // Include all other locale-prefixed paths
+  ...locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => localizedPath(locale, path)),
 ];
 
 /**
@@ -25,21 +25,20 @@ const expandAllLocales = (path: string) => [
  * Controls which pages search engines can crawl
  */
 export default function robots(): MetadataRoute.Robots {
-	// List all paths that should be blocked for all locales
-	// Prevents indexing of admin/dashboard pages in any language
-	const disallow = [
-		...expandAllLocales("/dashboard"),
-		...expandAllLocales("/admin"),
-	];
+  // List all paths that should be blocked for all locales
+  // Prevents indexing of admin/dashboard pages in any language
+  const disallow = [
+    ...expandAllLocales('/dashboard'),
+    ...expandAllLocales('/admin'),
+  ];
 
-	return {
-		rules: {
-			userAgent: "*", // Apply rules to all crawlers
-			allow: ["/"], // Allow root path
-			disallow, // Block specified paths
-		},
-		host: absoluteUrl(defaultLocale, "/"), // Canonical hostname
-		sitemap: absoluteUrl(defaultLocale, "/sitemap.xml"), // Sitemap location
-	};
+  return {
+    rules: {
+      userAgent: '*', // Apply rules to all crawlers
+      allow: ['/'], // Allow root path
+      disallow, // Block specified paths
+    },
+    host: absoluteUrl(defaultLocale, '/'), // Canonical hostname
+    sitemap: absoluteUrl(defaultLocale, '/sitemap.xml'), // Sitemap location
+  };
 }
-
