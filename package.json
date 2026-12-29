@@ -9,17 +9,17 @@
     "start": "next start"
   },
   "dependencies": {
-    "@intlayer/i18next": "canary",
-    "@intlayer/next-i18next": "canary",
-    "@intlayer/react-i18next": "canary",
-    "@intlayer/swc": "canary",
-    "@intlayer/types": "canary",
-    "intlayer": "canary",
+    "@intlayer/i18next": "latest",
+    "@intlayer/next-i18next": "latest",
+    "@intlayer/react-i18next": "latest",
+    "@intlayer/swc": "latest",
+    "@intlayer/types": "latest",
+    "intlayer": "latest",
     "next": "16.5.3",
-    "next-intlayer": "canary",
+    "next-intlayer": "latest",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-intlayer": "canary"
+    "react-intlayer": "latest"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4",
